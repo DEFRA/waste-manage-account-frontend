@@ -60,7 +60,7 @@ Checks`: the tests with coverage, `npm run security-audit` (`npm audit --audit-l
   the Docker image build and the SonarQube Cloud scan. `publish.yml` and `publish-hotfix.yml` call
   the CDP build action.
 - `main` is protected by repository rulesets: the `Run Pull Request Checks` status check up to date
-  with `main`, two approving reviews (a new push dismisses stale approvals, and the latest push
+  with `main`, one approving review (a new push dismisses stale approvals, and the latest push
   needs an approval from someone other than its author), all review threads resolved, signed
   commits, and no force pushes or deletion.
 - SonarQube Cloud project `DEFRA_waste-manage-account-frontend`, configured by
