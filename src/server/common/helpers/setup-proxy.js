@@ -26,11 +26,13 @@ export function setupProxy() {
   // 1. undici — covers the global `fetch` used by get-oidc-config.js
   //    (discovery), verify-token.js (JWKS) and refresh-tokens.js (token
   //    endpoint). npm undici shares its global dispatcher with Node's
-  //    built-in fetch via Symbol.for('undici.globalDispatcher.1'), so this
-  //    single call proxies every fetch in the app without touching the
-  //    call sites. NB: undici is deliberately pinned to the same major (7)
-  //    as the copy bundled in Node 24 — undici 8 moved to a new dispatcher
-  //    symbol, which would break this cross-instance sharing.
+  //    built-in fetch through a well-known global symbol
+  //    (Symbol.for('undici.globalDispatcher.2') in undici 8, which also
+  //    writes the legacy '.1' symbol for undici 7). So this single call
+  //    proxies every fetch in the app without touching the call sites.
+  //    NB: keep the undici dependency on the same major as the copy
+  //    bundled in the Node runtime (undici 8 in Node 26). A later undici
+  //    major may change the symbol again and break this sharing.
   setGlobalDispatcher(new ProxyAgent(proxyUrl))
 
   // 2. node core http/https — covers @hapi/wreck, which @hapi/bell uses
