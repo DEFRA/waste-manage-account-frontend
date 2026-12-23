@@ -1,6 +1,6 @@
 # Dev container
 
-VS Code / Cursor development environment for this service. Opens the app in a Node 24 container with Redis on the same Docker network.
+VS Code / Cursor development environment for this service. Opens the app in a Node 26 container with Redis on the same Docker network.
 
 ## Services
 
@@ -8,7 +8,7 @@ Defined in [`docker-compose.yml`](./docker-compose.yml):
 
 | Service | Image                                                         | Role                                     |
 | ------- | ------------------------------------------------------------- | ---------------------------------------- |
-| `app`   | `mcr.microsoft.com/devcontainers/javascript-node:24-bookworm` | Workspace and runtime                    |
+| `app`   | `mcr.microsoft.com/devcontainers/javascript-node:26-bookworm` | Workspace and runtime                    |
 | `redis` | `redis:7.2.3-alpine3.18`                                      | Session / cache store (hostname `redis`) |
 
 Both join the `cdp-tenant` bridge network so the app can reach Redis as `redis:6379`.
